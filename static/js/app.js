@@ -100,6 +100,7 @@ function letterAvatar(title) {
 // ── Rendering ──────────────────────────────────────────────────────────────
 function renderAll() {
   const container = $("groupsContainer");
+  updateCollectionSummary();
   container.innerHTML = "";
   sortableInstances.forEach((s) => s.destroy());
   sortableInstances = [];
@@ -137,6 +138,15 @@ function renderAll() {
   });
 
   applySearch();
+}
+
+function updateCollectionSummary() {
+  const groupCount = $("groupCount");
+  const bookmarkCount = $("bookmarkCount");
+  if (groupCount) groupCount.textContent = state.groups.length;
+  if (bookmarkCount) {
+    bookmarkCount.textContent = state.groups.reduce((total, group) => total + group.bookmarks.length, 0);
+  }
 }
 
 function buildGroupSection(group) {

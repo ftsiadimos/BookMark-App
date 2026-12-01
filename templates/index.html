@@ -6,10 +6,10 @@
   <title>Bookmark Manager</title>
   <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
   <link rel="apple-touch-icon" href="/static/icon.svg" />
-  <meta name="theme-color" content="#1a1d27" />
+  <meta name="theme-color" content="#0b1120" />
   <link rel="stylesheet" href="/static/css/style.css" />
 </head>
-<body>
+<body class="app-page">
 
 <!-- ── Top Bar ──────────────────────────────────────────────────────────── -->
 <header class="topbar">
@@ -73,24 +73,38 @@
       </svg>
       Theme
     </button>
-    <button class="btn btn-primary" id="btnAddGroup">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-      </svg>
-      New Group
-    </button>
     <input type="file" id="fileInput" accept=".html" style="display:none" />
   </div>
 </header>
 
 <!-- ── Main content ─────────────────────────────────────────────────────── -->
 <main id="main">
+  <section class="page-intro">
+    <div class="page-intro-copy">
+      <span class="eyebrow">Your personal library</span>
+      <h1>Everything worth keeping, organized.</h1>
+      <p>Search, sort, and jump back into your saved links from one focused workspace.</p>
+    </div>
+    <div class="page-intro-actions">
+      <div class="collection-summary" aria-live="polite">
+        <span><strong id="groupCount">0</strong> groups</span>
+        <i aria-hidden="true"></i>
+        <span><strong id="bookmarkCount">0</strong> bookmarks</span>
+      </div>
+      <button class="btn btn-primary btn-add-group" id="btnAddGroup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        New Group
+      </button>
+    </div>
+  </section>
   <div id="emptyState" class="empty-state" style="display:none">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
       <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
     </svg>
-    <p>No bookmarks yet.</p>
-    <p>Import a JSON file or create a new group to get started.</p>
+    <h2>Your library is ready</h2>
+    <p>Create a group to add your first bookmark, or import a browser export from Settings.</p>
   </div>
   <div id="noResults" class="empty-state" style="display:none">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
