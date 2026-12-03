@@ -5,121 +5,339 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bookmark Manager</title>
   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --clr-bg: #f1f5f9;
+      --clr-surface: #ffffff;
+      --clr-text: #0f172a;
+      --clr-muted: #475569;
+      --clr-border: #e2e8f0;
+      --clr-primary: #6366f1;
+      --clr-primary-hover: #4f46e5;
+      --clr-accent: #0ea5e9;
+      --clr-accent-hover: #0284c7;
+      --clr-gradient-start: #6366f1;
+      --clr-gradient-end: #8b5cf6;
+      --radius: 1rem;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.06);
+      --shadow-md: 0 4px 20px rgba(0,0,0,.07);
+      --shadow-lg: 0 8px 30px rgba(99,102,241,.12);
+    }
+
     body {
-      margin: 0;
       font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-      line-height: 1.6;
+      background: var(--clr-bg);
+      color: var(--clr-text);
+      line-height: 1.65;
     }
-    .page {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem;
+
+    /* ── Hero ─────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--clr-gradient-start), var(--clr-gradient-end));
+      color: #fff;
+      padding: 4rem 1.5rem 3.5rem;
+      text-align: center;
     }
-    h1 {
-      margin-bottom: 0.5rem;
-      font-size: clamp(2.5rem, 3.5vw, 3.5rem);
-      letter-spacing: -0.05em;
-    }
-    p.lead {
-      max-width: 34rem;
-      margin: 0.5rem 0 1.5rem;
-      color: #475569;
-      font-size: 1.1rem;
-    }
-    .cards {
-      display: grid;
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-    .card {
-      background: white;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      padding: 1.5rem;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.04);
-    }
-    .card h2 {
-      margin-top: 0;
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      letter-spacing: -0.04em;
       margin-bottom: 0.75rem;
-      font-size: 1.2rem;
     }
-    .card ul {
-      padding-left: 1.25rem;
-      margin: 0;
+    .hero p {
+      max-width: 42rem;
+      margin: 0 auto;
+      font-size: 1.15rem;
+      opacity: 0.92;
     }
-    .card li {
+
+    /* ── Main container ───────────────────────── */
+    .page {
+      max-width: 1080px;
+      margin: -1.5rem auto 0;
+      padding: 0 1.5rem 3rem;
+    }
+
+    /* ── Section headings ─────────────────────── */
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .section-title .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 0.5rem;
+      background: var(--clr-primary);
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    /* ── Feature grid ─────────────────────────── */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+    .feature-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .feature-card h3 {
+      font-size: 1.05rem;
       margin-bottom: 0.5rem;
+      color: var(--clr-primary);
     }
-    .buttons {
+    .feature-card p {
+      color: var(--clr-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ── Two-column layout ────────────────────── */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .col-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .col-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: var(--clr-text);
+    }
+    .col-card ul {
+      list-style: none;
+      padding: 0;
+    }
+    .col-card li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--clr-border);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.97rem;
+    }
+    .col-card li:last-child { border-bottom: none; }
+    .col-card li::before {
+      content: '';
+      display: inline-block;
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--clr-accent);
+      flex-shrink: 0;
+    }
+    .col-card code {
+      background: #f1f5f9;
+      padding: 0.15em 0.45em;
+      border-radius: 0.35rem;
+      font-size: 0.9em;
+    }
+
+    /* ── Code block ───────────────────────────── */
+    .code-block {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      overflow-x: auto;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .code-block code {
+      font-family: "Fira Code", "Cascadia Code", monospace;
+      background: none;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    /* ── CTA buttons ──────────────────────────── */
+    .cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 2rem;
+      gap: 1rem;
+      margin-bottom: 3rem;
     }
-    .button {
-      background: #2563eb;
-      color: white;
-      text-decoration: none;
-      padding: 0.9rem 1.35rem;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
       border-radius: 999px;
       font-weight: 600;
-    }
-    .button.secondary {
-      background: #e2e8f0;
-      color: #0f172a;
-    }
-    footer {
-      margin-top: 3rem;
-      padding-top: 1rem;
-      border-top: 1px solid #e2e8f0;
-      color: #64748b;
+      text-decoration: none;
       font-size: 0.95rem;
+      transition: background .2s ease, transform .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--clr-primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--clr-primary-hover); }
+    .btn-accent {
+      background: var(--clr-accent);
+      color: #fff;
+    }
+    .btn-accent:hover { background: var(--clr-accent-hover); }
+    .btn-outline {
+      border: 2px solid var(--clr-border);
+      color: var(--clr-text);
+      background: transparent;
+    }
+    .btn-outline:hover {
+      border-color: var(--clr-primary);
+      color: var(--clr-primary);
+    }
+
+    /* ── Footer ───────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--clr-border);
+      color: var(--clr-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ── Responsive tweaks ────────────────────── */
+    @media (max-width: 640px) {
+      .hero { padding: 3rem 1rem 2.5rem; }
+      .page { padding: 0 1rem 2rem; }
+      .features { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+
+  <!-- Hero -->
+  <header class="hero">
+    <h1>🔖 Bookmark Manager</h1>
+    <p>A lightweight Flask application to import, organize, search, and export your browser bookmarks with a beautiful tile-based interface.</p>
+  </header>
+
   <main class="page">
-    <h1>Bookmark Manager</h1>
-    <p class="lead">A lightweight Flask bookmark manager with browser export import, searchable tiles, groups, drag-and-drop reordering, and Docker support.</p>
 
-    <div class="cards">
-      <section class="card">
-        <h2>Key features</h2>
-        <ul>
-          <li>Import Netscape-format bookmark HTML files from browsers</li>
-          <li>Organize bookmarks into groups and searchable tile-style UI</li>
-          <li>Add, edit, delete, reorder, and bulk-manage bookmarks</li>
-          <li>Export backup JSON, clean duplicates, and remove empty groups</li>
-          <li>Runs in Docker and Docker Compose for easy deployment</li>
-        </ul>
-      </section>
-
-      <section class="card">
-        <h2>Get started</h2>
-        <ul>
-          <li>Run locally with Python and Flask</li>
-          <li>Use the Settings page to import and export bookmarks</li>
-          <li>Open the app at <strong>http://127.0.0.1:7101</strong></li>
-          <li>Build and run with Docker using <code>docker compose up --build</code></li>
-        </ul>
-      </section>
-
-      <section class="card">
-        <h2>Repository</h2>
-        <p>The source code includes the Flask app, templates, static assets, and container configuration for easy deployment.</p>
-      </section>
+    <!-- Features -->
+    <div class="section-title"><span class="icon">⚡</span> Features</div>
+    <div class="features">
+      <div class="feature-card">
+        <h3>📥 Browser Import</h3>
+        <p>Import Netscape-format bookmark HTML files exported from any browser. Folders are automatically converted into groups.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🗂️ Group Management</h3>
+        <p>Organize bookmarks into named groups. Uncategorized bookmarks are placed in a default group automatically.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🔍 Searchable Tiles</h3>
+        <p>Browse bookmarks as tile cards with favicon support. Filter by title, URL, or category instantly.</p>
+      </div>
+      <div class="feature-card">
+        <h3>✏️ CRUD Operations</h3>
+        <p>Add, edit, and delete individual bookmarks and groups with a clean, intuitive interface.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🔀 Drag &amp; Drop</h3>
+        <p>Reorder bookmarks and groups freely using drag-and-drop for a personalized layout.</p>
+      </div>
+      <div class="feature-card">
+        <h3>☑️ Selection Mode</h3>
+        <p>Enable bulk selection to move multiple bookmarks at once across groups with a single action.</p>
+      </div>
+      <div class="feature-card">
+        <h3>💾 JSON Export</h3>
+        <p>Export your entire bookmark collection as a JSON backup for safekeeping or migration.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🧹 Cleanup Tools</h3>
+        <p>Clean duplicate bookmarks and remove empty groups with one click from the Settings page.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🐳 Docker Support</h3>
+        <p>Deploy instantly with Docker or Docker Compose — no local Python setup required.</p>
+      </div>
     </div>
 
-    <div class="buttons">
-      <a class="button" href="https://github.com/ftsiadimos/BookMark-App">View on GitHub</a>
-      <a class="button secondary" href="../README.md">Read the project README</a>
+    <!-- Two-column: Get Started + Project Files -->
+    <div class="section-title"><span class="icon">🚀</span> Get Started</div>
+    <div class="two-col">
+      <div class="col-card">
+        <h2>Local Development</h2>
+        <ul>
+          <li>Create a virtual environment: <code>python -m venv .venv</code></li>
+          <li>Install dependencies: <code>pip install -r requirements.txt</code></li>
+          <li>Run the app: <code>python app.py</code></li>
+          <li>Open <strong>http://127.0.0.1:7101</strong> in your browser</li>
+        </ul>
+      </div>
+      <div class="col-card">
+        <h2>Docker Quick Start</h2>
+        <div class="code-block">
+          <code># Build and run with Docker Compose
+docker compose up --build</code>
+        </div>
+        <p style="margin-top:1rem;font-size:.93rem;color:var(--clr-muted)">The app will be available at <strong>http://localhost:7101</strong>.</p>
+      </div>
     </div>
 
-    <footer>
-      <p>Docs site generated from the project's `docs/` folder for GitHub Pages.</p>
-    </footer>
+    <!-- Project Files -->
+    <div class="section-title"><span class="icon">📁</span> Project Structure</div>
+    <div class="two-col" style="margin-bottom:3rem">
+      <div class="col-card">
+        <h2>Source Files</h2>
+        <ul>
+          <li><code>app.py</code> — Flask app, models, API endpoints, HTML import parser</li>
+          <li><code>requirements.txt</code> — Python dependencies</li>
+          <li><code>Dockerfile</code> — Container build instructions</li>
+          <li><code>docker-compose.yml</code> — Compose service definition</li>
+        </ul>
+      </div>
+      <div class="col-card">
+        <h2>Frontend Assets</h2>
+        <ul>
+          <li><code>templates/index.html</code> — Main UI with tile cards</li>
+          <li><code>templates/settings.html</code> — Settings, import &amp; export page</li>
+          <li><code>static/css/style.css</code> — Application styles</li>
+          <li><code>static/js/app.js</code> — Client-side logic &amp; API integration</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CTA Buttons -->
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/ftsiadimos/BookMark-App">⭐ View on GitHub</a>
+      <a class="btn btn-accent" href="../README.md">📖 Read the README</a>
+      <a class="btn btn-outline" href="#hero">↑ Back to top</a>
+    </div>
+
   </main>
+
+  <footer>
+    <p>Docs site generated from the project's <code>docs/</code> folder for GitHub Pages.</p>
+  </footer>
+
 </body>
 </html>
